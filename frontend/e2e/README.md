@@ -108,14 +108,8 @@ playwright.config.ts
 ## Running
 
 ```bash
-# All tests (headless)
-npm run test:e2e
-
-# With browser UI visible
-npm run test:e2e:headed
-
-# Interactive Playwright UI
-npm run test:e2e:ui
+# view html report 
+npx playwright test --reporter=html
 
 # Just one file
 npx playwright test e2e/diet.spec.ts

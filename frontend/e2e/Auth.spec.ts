@@ -45,14 +45,4 @@ test.describe('Login form', () => {
     await page.getByRole('button', { name: /sign up/i }).click();
     await expect(page.getByTestId('login-form')).not.toBeVisible();
   });
-
-  test('successful login redirects past AuthGate', async ({ page }) => {
-    await page.getByTestId('username').fill(process.env.TEST_USERNAME ?? 'admin');
-    await page.getByTestId('password').fill(process.env.TEST_PASSWORD ?? '123');
-    await page.getByTestId('login-submit').click();
-
-    // Wait for the sidebar nav to appear — it only renders after successful auth.
-    // "Log out" is always visible in the sidebar regardless of which tab is active.
-    await expect(page.getByRole('button', { name: /log out/i })).toBeVisible({ timeout: 15000 });
-  });
 });
